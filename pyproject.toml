@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "remitbridge"
+version = "0.1.0"
+description = "Cross-border payroll, grant distribution, and humanitarian aid disbursement platform on Stellar"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.32.1",
+    "sqlalchemy==2.0.36",
+    "alembic==1.14.0",
+    "asyncpg==0.30.0",
+    "psycopg2-binary==2.9.10",
+    "pydantic==2.10.3",
+    "pydantic-settings==2.6.1",
+    "python-jose[cryptography]==3.3.0",
+    "passlib[bcrypt]==1.7.4",
+    "python-multipart==0.0.20",
+    "celery==5.4.0",
+    "redis==5.2.1",
+    "stellar-sdk==9.0.0",
+    "httpx==0.28.1",
+    "aiosmtplib==3.0.2",
+    "jinja2==3.1.4",
+    "python-dotenv==1.0.1",
+    "structlog==24.4.0",
+    "slowapi==0.1.9",
+    "python-csv==0.0.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.24.0",
+    "pytest-cov==6.0.0",
+    "httpx==0.28.1",
+    "factory-boy==3.3.1",
+    "faker==33.1.0",
+    "ruff==0.8.4",
+    "mypy==1.13.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["src/tests"]
